@@ -32,6 +32,10 @@ choose() {
     unset ZAKURO_DROP_DRAWS
     [ ! -f "$data/drops.txt" ] || export ZAKURO_DROP_DRAWS="$(cat "$data/drops.txt")"
     cd "$game"
+    # PowerVR's driver compiles shaders again in the background, a core at 100%
+    # for minutes, and on a TrimUI Brick New Super Mario Bros. 2 ran out of
+    # memory while it did. It reads its settings from the folder it runs in
+    [ ! -d /sys/module/pvrsrvkm ] || [ -e powervr.ini ] || printf '[default]\nShaderRecompileEnable=0\n' 2>/dev/null > powervr.ini
 }
 choose "$@"
 
